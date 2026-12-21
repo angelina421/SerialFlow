@@ -94,6 +94,10 @@ Presets store built-in node settings locally. Each file can be up to 16 KiB. Sup
 
 SerialFlow uses Tauri 2, Rust, React, and TypeScript. [Report an issue](https://github.com/angelina421/SerialFlow/issues) or read the [contributing guide (中文)](CONTRIBUTING.md) and [architecture notes (中文)](docs/architecture.md).
 
+## Code signing policy
+
+The v0.1.0 installer is unsigned. Read the [Code signing policy](docs/code-signing.md) and [privacy policy](docs/code-signing.md#privacy-policy).
+
 ## License
 
 SerialFlow is available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency information.

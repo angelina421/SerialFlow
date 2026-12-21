@@ -96,6 +96,10 @@ SerialFlow 把设备通信、数据解析和波形显示放在同一个窗口。
 
 SerialFlow 使用 Tauri 2、Rust、React 和 TypeScript。欢迎[报告问题](https://github.com/angelina421/SerialFlow/issues)。开发环境、测试命令与打包步骤见[贡献指南](CONTRIBUTING.md)，数据处理流程见[架构文档](docs/architecture.md)。
 
+## 代码签名政策
+
+v0.1.0 安装包尚未签名。请参阅 [Code signing policy（代码签名政策）](docs/code-signing.md)和[隐私政策](docs/code-signing.md#privacy-policy)。
+
 ## 许可证
 
 项目代码采用 [MIT 许可证](LICENSE)。依赖信息见[第三方声明](THIRD_PARTY_NOTICES.md)。
