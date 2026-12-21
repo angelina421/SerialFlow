@@ -1,0 +1,5 @@
+{
+  "name": "mV → V",
+  "kind": "calculate",
+  "config": "ch1 * 0.001"
+}

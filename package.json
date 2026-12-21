@@ -1,0 +1,31 @@
+{
+  "name": "serialflow",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "tauri": "node scripts/tauri.mjs",
+    "test": "node --test scripts/traffic.test.mjs scripts/workflow.test.mjs",
+    "build:installer": "npm run tauri -- build --bundles nsis"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0"
+  },
+  "description": "Local serial and network workbench for embedded development",
+  "license": "MIT"
+}

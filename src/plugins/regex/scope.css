@@ -1,0 +1,90 @@
+.scope {
+  --grid: color-mix(in srgb, var(--text-secondary) 24%, transparent);
+  --fine: color-mix(in srgb, var(--text-secondary) 7%, transparent);
+  --height: max(130px, calc(100cqh - 190px));
+  display: grid; gap: 10px; min-width: 0; grid-template-columns: minmax(0,1fr);
+  font-size: 12px; color: var(--text-primary); container-type: inline-size;
+}
+.scope[data-full=true] {
+  position: fixed; inset: 0; z-index: 100; padding: 18px 24px; background: var(--surface-panel);
+  --height: calc(100dvh - 182px); align-content: start; overflow: auto;
+}
+.scope-tools, .scope-scale, .scope-tools label, .scope-readout { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.scope-tools label { color: var(--text-secondary); }
+.scope button, .scope select { font-size: 12px; color: var(--text-primary); border-radius: 5px; background: var(--surface-sidebar); border: 1px solid var(--border); height: 29px; padding: 0 10px; }
+.scope select { padding-right: 26px; }
+.scope button:hover, .scope button[aria-pressed=true] { color: var(--accent); background: var(--surface-selected); }
+.scope .scope-pause { display: inline-flex; align-items: center; gap: 5px; color: var(--rx); border-color: color-mix(in srgb, var(--rx) 50%, transparent); font-weight: 600; }
+.scope-scale { gap: 0; font: 12px Consolas,monospace; border-radius: 5px; border: 1px solid var(--border); }
+.scope-scale span { padding: 0 6px; color: var(--text-secondary); }
+.scope-scale button { height: 27px; font-size: 15px; min-width: 27px; padding: 0 5px; border: none; border-radius: 3px; }
+.scope .scope-expand { display: grid; place-items: center; width: 32px; padding: 0; margin-left: auto; color: var(--accent); }
+.scope-layout { display: grid; grid-template-columns: minmax(200px,27%) minmax(0,1fr); gap: 14px; }
+.scope-channels { overflow: auto; max-height: var(--height); scrollbar-width: thin; }
+.scope table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.scope th, .scope td { padding: 8px 5px; border-bottom: 1px solid var(--border); text-align: end; }
+.scope td { font: 13px Consolas,monospace; }
+.scope th:first-child { text-align: start; }
+.scope thead { color: var(--text-secondary); }
+.scope-channel { display: flex; gap: 8px; align-items: center; }
+.scope .trace-color { display: block; position: relative; width: 15px; height: 15px; border-radius: 4px; flex: none; }
+.trace-color input { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; cursor: pointer; }
+.trace-color:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scope .trace-name { border: 0; height: auto; padding: 2px 0; font-weight: 600; background: none; text-align: left; overflow-wrap: anywhere; }
+.scope tr[data-active=true] { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.scope .trace-name[aria-pressed=true] { background: none; }
+.scope-scale strong { padding: 0 9px; max-width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scope-scale input { width: 55px; padding: 4px; text-align: right; border: 0; color: var(--text-primary); font: inherit; background: transparent; appearance: textfield; }
+.scope-scale input::-webkit-inner-spin-button { appearance: none; }
+.scope-scale input:focus { background: var(--surface-sidebar); }
+.scope-scale button { display: grid; place-items: center; }
+.scope-screen:active { cursor: grabbing; }
+.scope-screen .scope-mark { overflow: visible; }
+.scope input { accent-color: var(--accent); margin: 0; }
+.scope i { width: 12px; height: 3px; flex: none; }
+.scope figure { margin: 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 7px 10px; }
+.scope-y, .scope figcaption { display: flex; justify-content: space-between; font: 11px Consolas,monospace; color: var(--text-secondary); }
+.scope-y { flex-direction: column; align-items: end; }
+.scope figcaption { grid-column: 2; }
+.scope-screen {
+  height: var(--height); position: relative; cursor: crosshair; touch-action: none; user-select: none; overflow: hidden;
+  border: 1px solid var(--grid); border-radius: 3px; background-color: light-dark(#f9fbfd,#13191e);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--fine) 1px, transparent 1px),linear-gradient(90deg,var(--fine) 1px,transparent 1px);
+  background-size: 10% 12.5%,10% 12.5%,2% 2.5%,2% 2.5%;
+}
+.scope-screen svg { width: 100%; height: 100%; display: block; }
+.scope-mark, .scope-hover { position: absolute; inset-block: 0; border-left: 1px dashed currentColor; color: var(--chart-7); pointer-events: none; }
+.scope-mark b { position: absolute; top: 4px; left: 0; transform: translateX(-50%); background: var(--chart-7); color: var(--surface-panel); padding: 2px 5px; border-radius: 3px; }
+.scope-hover { color: var(--text-secondary); }
+.scope-readout { color: var(--text-secondary); font-variant-numeric: tabular-nums; min-height: 29px; }
+.scope-readout strong { color: var(--chart-7); }
+
+.scope-empty { position: absolute; inset: 45% 0 auto; text-align: center; }
+@container (max-width: 720px) {
+  .scope-layout { grid-template-columns: minmax(0,1fr); }
+  .scope-channels { max-height: 110px; }
+  .scope-tools { gap: 5px; }
+  .scope-screen { height: min(var(--height), 48vh); }
+}
+
+.scope .timebase { flex-wrap: nowrap; gap: 6px; }
+.scope .timebase select { display: inline-flex; align-items: center; width: 112px; padding: 0 9px; line-height: 27px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.timebase output { width: 112px; text-align: center; white-space: nowrap; color: var(--text-primary); font: 12px Consolas,monospace; }
+.scope figcaption strong { color: var(--text-primary); font-weight: 500; }
+.time-range { grid-column: 2; height: 18px; position: relative; margin: 0 12px; touch-action: none; user-select: none; }
+.time-range::before, .time-band { position: absolute; inset: 6px 0; border-radius: 3px; background: var(--grid); content: ""; }
+.time-band { inset-block: 0; cursor: grab; background: linear-gradient(var(--accent),var(--accent)) center / 100% 6px no-repeat; }
+.time-band:active { cursor: grabbing; }
+.scope .time-handle { position: absolute; width: 13px; min-width: 0; padding: 0; height: 18px; border: 1px solid var(--accent); background: var(--surface-selected); border-radius: 4px; cursor: ew-resize; touch-action: none; }
+.time-handle.left { transform: translateX(-95%); }
+.time-handle.right { transform: translateX(95%); }
+.scope .time-handle::after { content: ""; position: absolute; inset: 3px 4px; border-inline: 1px solid var(--accent); }
+.scope .time-handle:is(:hover,:focus-visible,:active) { background: var(--accent); }
+.scope .time-handle:is(:hover,:focus-visible,:active)::after { border-color: var(--surface-panel); }
+
+.scope .timebase select::picker-icon { margin-inline-start: auto; }
+.scope .timebase output { color: var(--accent); font-variant-numeric: tabular-nums; }
+.scope-tools .timebase { gap: 0; }
+.scope-tools .timebase select { margin-left: 7px; }
+.scope figcaption { align-items: center; }

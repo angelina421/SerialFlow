@@ -1,0 +1,21 @@
+/node_modules/
+/dist/
+/target/
+/src-tauri/target/
+/src-tauri/gen/schemas/
+*.tsbuildinfo
+
+# Local checkouts, exports and device captures
+/.worktrees/
+*.bundle
+*.running
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Local development instructions
+AGENTS.md
+.agents/

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <title>SerialFlow</title>
+  <rect x="3" y="3" width="122" height="122" rx="34" fill="#161718" stroke="#515354" stroke-width="2"/>
+  <path fill="#fff" d="M17 75 43 32Q46 27 52 27H81V16L109 36 81 56V45H57L39 75Z"/>
+  <path fill="#89e3cd" transform="rotate(180 64 64)" d="M17 75 43 32Q46 27 52 27H81V16L109 36 81 56V45H57L39 75Z"/>
+</svg>
